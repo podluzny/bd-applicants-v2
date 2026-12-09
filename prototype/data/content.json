@@ -1,0 +1,73 @@
+{
+  "event": {
+    "id": "open-day",
+    "title": "День открытых дверей",
+    "date": "24 января 2027",
+    "description": "Знакомство с институтом и программами обучения.",
+    "source": "CMS",
+    "isoDate": "2027-01-24"
+  },
+  "news": [
+    {
+      "id": "open-day",
+      "title": "День открытых дверей",
+      "date": "24 января 2027",
+      "text": "Информация о Дне открытых дверей и переход к записи доступны в разделе «Мероприятия»."
+    }
+  ],
+  "profiles": [
+    {
+      "id": "p-001",
+      "name": "",
+      "email": "",
+      "phone": ""
+    },
+    {
+      "id": "p-101",
+      "name": "Анна Сергеевна Волкова",
+      "email": "anna.volkova@example.org",
+      "phone": "",
+      "admissionIds": [
+        "PK-1042"
+      ],
+      "birth": "2008-05-19",
+      "eventHistory": [
+        {
+          "id": "visit-march",
+          "date": "2027-03-28",
+          "status": "Отмена"
+        },
+        {
+          "id": "visit-january",
+          "date": "2027-01-24",
+          "status": "Посещение подтверждено"
+        }
+      ]
+    },
+    {
+      "id": "p-102",
+      "name": "Анна Семёновна Волкова",
+      "email": "a.volkova@example.org",
+      "phone": "",
+      "admissionIds": [
+        "PK-1051",
+        "PK-1052"
+      ],
+      "birth": "2007-11-02"
+    },
+    {
+      "id": "p-103",
+      "name": "Александра-Елизавета Константиновна Волкова-Лебедева",
+      "email": "alexandra.volkova-lebedeva@example.org",
+      "phone": ""
+    }
+  ],
+  "followers": [
+    "Сотрудник поддержки",
+    "Второй сотрудник поддержки"
+  ],
+  "reviewDefaults": {
+    "author": "",
+    "priority": "обычный"
+  }
+}

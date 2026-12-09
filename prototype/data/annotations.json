@@ -1,0 +1,380 @@
+[
+  {
+    "ui": "auth.entry.email",
+    "screen": "auth",
+    "requirement": "FR-AUTH-001",
+    "summary": "Регистрация начинается с email",
+    "rule": "Подтвердить адрес кодом, телефон не требуется.",
+    "source": "SPEC-AUTH-001; OQ-005",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "auth.entry.consent",
+    "screen": "auth",
+    "requirement": "BR-AUTH-001",
+    "summary": "Согласие при создании профиля",
+    "rule": "Без принятого согласия новый кабинет не создаётся.",
+    "source": "SPEC-AUTH-001; OQ-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "auth.code.value",
+    "screen": "auth",
+    "requirement": "NFR-SEC-002",
+    "summary": "Проверка кода подтверждения",
+    "rule": "Неверный или просроченный код не подтверждает email.",
+    "source": "SPEC-AUTH-001; ADR-002",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "auth.code.example",
+    "screen": "auth",
+    "requirement": "OQ-005",
+    "summary": "Код и отправка моделируются",
+    "rule": "В прототипе используется фиксированный код. Точные тексты ошибок, срок и лимиты требуют согласования.",
+    "source": "mvp-baseline.md",
+    "status": "Допущение"
+  },
+  {
+    "ui": "profile.details.name",
+    "screen": "profile",
+    "requirement": "BR-PROF-003",
+    "summary": "ФИО заполняется после регистрации",
+    "rule": "Пользователь может пропустить и вернуться позже.",
+    "source": "SPEC-PROF-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "profile.details.birth",
+    "screen": "profile",
+    "requirement": "BR-PROF-003",
+    "summary": "Дата рождения необязательна",
+    "rule": "Пропуск оставляет кабинет доступным.",
+    "source": "SPEC-PROF-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "profile.details.skip",
+    "screen": "profile",
+    "requirement": "FR-PROF-001",
+    "summary": "Пропустить заполнение профиля",
+    "rule": "Переход к мероприятиям без ФИО и даты рождения.",
+    "source": "SPEC-PROF-001",
+    "status": "Допущение"
+  },
+  {
+    "ui": "profile.phone.number",
+    "screen": "profile",
+    "requirement": "FR-PROF-001",
+    "summary": "Телефон подтверждается отдельно",
+    "rule": "При добавлении телефона вводится код. Формат и текст подсказки для прототипа требуют согласования.",
+    "source": "SPEC-PROF-001; OQ-005",
+    "status": "Допущение"
+  },
+  {
+    "ui": "events.item.open",
+    "screen": "events",
+    "requirement": "FR-EVT-001",
+    "summary": "Переход к внешней форме",
+    "rule": "Доступен для опубликованного мероприятия с работающей формой.",
+    "source": "SPEC-EVT-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "events.form.confirm",
+    "screen": "events",
+    "requirement": "FR-EVT-002",
+    "summary": "Возврат подтверждённой записи",
+    "rule": "Заглушка возвращает идентификатор записи; при отмене используется та же запись.",
+    "source": "SPEC-EVT-002; SPEC-EVT-003; OQ-007",
+    "status": "Допущение"
+  },
+  {
+    "ui": "history.events.status",
+    "screen": "history",
+    "requirement": "FR-EVT-004",
+    "summary": "Завершение и посещение — разные факты",
+    "rule": "Посещение появляется после отметки уполномоченного сотрудника.",
+    "source": "SPEC-EVT-004; BR-EVT-002",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "history.events.list",
+    "screen": "history",
+    "requirement": "FR-EVT-002",
+    "summary": "История показывает связанные события",
+    "rule": "Событие появляется после подтверждения из формы и идентификации профиля.",
+    "source": "SPEC-EVT-002",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "news.list.open",
+    "screen": "news",
+    "requirement": null,
+    "summary": "Нужна ли новостная лента в кабинете",
+    "rule": "Уточнить источник, типы материалов, правила публикации и состав карточки. Образец использует согласованное мероприятие.",
+    "source": "FR-EVT-001 описывает материалы мероприятий; отдельного FR новостей нет",
+    "status": "Вопрос"
+  },
+  {
+    "ui": "news.article.text",
+    "screen": "news",
+    "requirement": null,
+    "summary": "Состав отдельной новости",
+    "rule": "В прототипе текст открывается на отдельном маршруте. Проверить необходимость страницы материала.",
+    "source": "Состав новостей в SDD не определён",
+    "status": "Допущение"
+  },
+  {
+    "ui": "notifications.inbox.open",
+    "screen": "notifications",
+    "requirement": "FR-CHAT-001",
+    "summary": "Уведомление ведёт к ответу поддержки",
+    "rule": "В прототипе ответ открывается в канале пользователя. Канал доставки остаётся открытым.",
+    "source": "SPEC-CHAT-001; ADR-008",
+    "status": "Допущение"
+  },
+  {
+    "ui": "notifications.inbox.status",
+    "screen": "notifications",
+    "requirement": null,
+    "summary": "Общий список и статус прочтения",
+    "rule": "Проверить, нужен ли отдельный список и когда ответ считать прочитанным.",
+    "source": "OQ-009; FR-API-001 относится к будущему API",
+    "status": "Вопрос"
+  },
+  {
+    "ui": "chat.thread.message",
+    "screen": "chat",
+    "requirement": "FR-CHAT-001",
+    "summary": "Несколько сотрудников в одном канале",
+    "rule": "Пользователь видит ответы сотрудников в индивидуальной переписке.",
+    "source": "SPEC-CHAT-001; mvp-baseline.md",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "chat.compose.send",
+    "screen": "chat",
+    "requirement": "FR-CHAT-001",
+    "summary": "Сообщение отправляется в канал поддержки",
+    "rule": "Текст после сбоя остаётся доступен, повтор выполняется действием пользователя.",
+    "source": "SPEC-CHAT-001; mvp-baseline.md",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "chat.compose.simulate",
+    "screen": "chat",
+    "requirement": "OQ-009",
+    "summary": "Сбой отправки в прототипе",
+    "rule": "Сбой переключается вручную, ответы подставляются из мока; интеграция через API требует контракта.",
+    "source": "OQ-009",
+    "status": "Допущение"
+  },
+  {
+    "ui": "profiles.search.query",
+    "screen": "profiles",
+    "requirement": "FR-STAFF-001",
+    "summary": "Поиск по разрешённым критериям",
+    "rule": "Совпадения по ФИО, email, телефону или ID остаются отдельными записями.",
+    "source": "SPEC-STAFF-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "profiles.results.open",
+    "screen": "profiles",
+    "requirement": "FR-STAFF-002",
+    "summary": "Открытие профиля с проверкой права",
+    "rule": "Просмотр допускается только при доступе сотрудника к этому профилю.",
+    "source": "SPEC-STAFF-002; PERM-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "profiles.results.pagination",
+    "screen": "profiles",
+    "requirement": "FR-STAFF-001",
+    "summary": "Навигация по большому результату",
+    "rule": "Принята страница из 20 строк, уточнить объём страницы и способ листания.",
+    "source": "SPEC-STAFF-001",
+    "status": "Допущение"
+  },
+  {
+    "ui": "person.details.card",
+    "screen": "person",
+    "requirement": "FR-STAFF-002",
+    "summary": "Сотрудник видит разрешённые поля",
+    "rule": "Пустые необязательные поля показаны прочерком. Видимость определяется правом чтения профиля.",
+    "source": "SPEC-STAFF-002; PERM-001",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.events.source",
+    "screen": "person",
+    "requirement": "FR-STAFF-002",
+    "summary": "Активность показывает источник",
+    "rule": "Факт записи приходит из внешней формы; посещение фиксирует сотрудник.",
+    "source": "SPEC-STAFF-002; SPEC-STAFF-004",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.events.attend",
+    "screen": "person",
+    "requirement": "FR-STAFF-004",
+    "summary": "Посещение после завершения",
+    "rule": "Кнопка доступна после завершения и при праве отметки. До завершения или после отмены действие не выполняется.",
+    "source": "SPEC-STAFF-004; PERM-010",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.events.simulate",
+    "screen": "person",
+    "requirement": "FR-STAFF-004",
+    "summary": "Смоделировать завершение мероприятия",
+    "rule": "Действие меняет данные прототипа для проверки явки. В продукте завершение определяется временем мероприятия.",
+    "source": "DOC-LIFECYCLE; SPEC-STAFF-004",
+    "status": "Допущение"
+  },
+  {
+    "ui": "person.highlight.save",
+    "screen": "person",
+    "requirement": "FR-STAFF-003",
+    "summary": "Изменение цвета по отдельному праву",
+    "rule": "Пометка видна сотрудникам с доступом и не изменяет статус пользователя.",
+    "source": "SPEC-STAFF-003; PERM-013; PERM-024",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.highlight.color",
+    "screen": "person",
+    "requirement": "OQ-011",
+    "summary": "Список цветов требует согласования",
+    "rule": "Красный, жёлтый и зелёный — пробный набор без закреплённой семантики.",
+    "source": "SPEC-STAFF-003; mvp-baseline.md",
+    "status": "Допущение"
+  },
+  {
+    "ui": "person.comments.author",
+    "screen": "person",
+    "requirement": "BR-STAFF-003",
+    "summary": "У каждой заметки отображается автор",
+    "rule": "Автор и текст доступны сотрудникам с доступом к профилю.",
+    "source": "SPEC-STAFF-003; PERM-012",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.comments.edit",
+    "screen": "person",
+    "requirement": "FR-STAFF-003",
+    "summary": "Исправление собственной заметки",
+    "rule": "Сотрудник с правом записи может изменить свою заметку.",
+    "source": "mvp-baseline.md; OQ-011",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.comments.save",
+    "screen": "person",
+    "requirement": "FR-STAFF-003",
+    "summary": "Создание заметки с автором",
+    "rule": "Требуется право записи. Пустая заметка не сохраняется; текст ошибки является допущением.",
+    "source": "SPEC-STAFF-003; PERM-023",
+    "status": "Допущение"
+  },
+  {
+    "ui": "profiles.columns.admission",
+    "screen": "profiles",
+    "requirement": "FB-002",
+    "summary": "Показывать ID системы приёма в списке",
+    "rule": "Каждый связанный ID отображается во второй колонке. Без связки показывается прочерк. Уточнить доступность сведений на первом этапе.",
+    "source": "FB-002; OQ-010; SPEC-ADM-003",
+    "status": "Вопрос"
+  },
+  {
+    "ui": "profiles.columns.birth",
+    "screen": "profiles",
+    "requirement": "FB-002",
+    "summary": "Показывать дату рождения в отдельной колонке",
+    "rule": "Заполненная дата отображается как ДД.ММ.ГГГГ. Для незаполненной даты — прочерк.",
+    "source": "FB-002; BR-PROF-003",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "profiles.results.row",
+    "screen": "profiles",
+    "requirement": "FB-002",
+    "summary": "Менять цвет строки через контекстное меню",
+    "rule": "Правый клик или Shift+F10 открывает меню, если сотруднику разрешено менять выделение. Цвет синхронизируется с карточкой.",
+    "source": "FB-002; PERM-024; SPEC-STAFF-003",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.timeline.card",
+    "screen": "person",
+    "requirement": "FR-STAFF-002",
+    "summary": "История рядом с информацией профиля",
+    "rule": "На широком экране история находится справа от информации, на узком — под ней. События упорядочены от ранних к поздним.",
+    "source": "FB-003; SPEC-STAFF-002",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "person.timeline.query",
+    "screen": "person",
+    "requirement": "FB-003",
+    "summary": "Поиск фильтрует историю по мере ввода",
+    "rule": "Поиск по названию, дате, статусу и источнику. Порядок событий сохраняется. Очистка возвращает всю историю.",
+    "source": "FB-003; набор поисковых полей — допущение интерфейса",
+    "status": "Допущение"
+  },
+  {
+    "ui": "access.stub.scope",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Управление ролями сотрудников",
+    "rule": "Управление ролями сотрудников",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "access.accounts.views",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Таблица и карточки показывают одинаковые учётные записи",
+    "rule": "Таблица и карточки показывают одинаковые учётные записи",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "access.assignment.list",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Назначение нескольких ролей сотруднику",
+    "rule": "Назначение нескольких ролей сотруднику",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "access.roles.create",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Создание роли с названием и правами",
+    "rule": "Создание роли с названием и правами",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "access.editor.permission",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Права роли применяются ко всем её назначениям",
+    "rule": "Права роли применяются ко всем её назначениям",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  },
+  {
+    "ui": "access.assignment.effective",
+    "screen": "access",
+    "requirement": "FR-AUTH-004",
+    "summary": "Действующие права объединяются по назначенным ролям",
+    "rule": "Действующие права объединяются по назначенным ролям",
+    "source": "SPEC-AUTH-004; ADR-003; PERM-006",
+    "status": "Покрыто"
+  }
+]

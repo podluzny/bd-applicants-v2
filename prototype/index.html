@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Абитуриенты B&amp;D</title>
+<link rel="stylesheet" href="./css/tokens.css"><link rel="stylesheet" href="./css/app.css">
+<script type="importmap">{"imports":{"@core/":"./js/core/","@screens/":"./js/screens/"}}</script>
+<script type="module" src="./js/app.js"></script>
+</head><body>
+<a class="skip" href="#main" data-ui="shell.header.skip">К содержанию</a>
+<header class="top">
+<div class="brand"><strong>B&amp;D</strong><span>Абитуриенты</span></div>
+<div class="tools">
+<label>Роль <select id="roles" data-ui="shell.tools.role"><option value="user">Пользователь</option><option value="staff">Сотрудник</option><option value="admin">Администратор</option></select></label>
+<button id="notes" data-ui="shell.tools.notes" aria-pressed="false">Показать требования</button>
+<button id="questions" data-ui="shell.tools.questions" hidden>Вопросы</button>
+<button id="review" data-ui="shell.tools.review" aria-pressed="false">Ревью</button>
+<button id="comments" data-ui="shell.tools.comments">Комментарии</button>
+</div></header>
+<div class="layout"><aside class="navpane">
+<nav id="nav" aria-label="Разделы"></nav>
+<details class="dev" data-ui="shell.dev.panel"><summary>Панель прототипа</summary>
+<label for="state">Состояние</label><select id="state" data-ui="shell.dev.state"><option value="default">Основное</option><option value="empty">Пустое</option><option value="loading">Загрузка</option><option value="error">Ошибка</option><option value="forbidden">Нет доступа</option></select>
+<label for="fixture">Данные</label><select id="fixture" data-ui="shell.dev.fixture"><option value="">Обычные</option><option value="zero">0 записей</option><option value="one">1 запись</option><option value="many">1000+ / длинные данные</option></select>
+<label for="access">Разрешения сотрудника</label><select id="access" data-ui="shell.dev.access"><option value="">По умолчанию</option><option value="read">Чтение</option><option value="attendance">Чтение и посещение</option><option value="highlight">Чтение и выделение</option><option value="notes">Чтение и заметки</option><option value="none">Без доступа</option></select>
+<button id="reset-data" data-ui="shell.dev.reset-data">Сбросить данные</button>
+<button id="reset-view" data-ui="shell.dev.reset-view">Сбросить аннотации/вид</button>
+<a href="#/styleguide" data-ui="shell.dev.styleguide">Styleguide</a></details>
+</aside><main id="main" tabindex="-1" aria-live="polite"></main></div>
+<aside id="panel" class="panel" hidden aria-label="Панель требований и ревью"></aside>
+<dialog id="comment-form"></dialog>
+<div id="marks" aria-label="Маркеры"></div>
+<div id="hover" hidden></div>
+</body></html>

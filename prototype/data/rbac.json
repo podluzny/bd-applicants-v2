@@ -1,0 +1,118 @@
+{
+  "permissions": [
+    [
+      "profile_read",
+      "Профили",
+      "Поиск и просмотр профилей"
+    ],
+    [
+      "attendance_write",
+      "Профили",
+      "Отметка посещения"
+    ],
+    [
+      "notes_access",
+      "Профили",
+      "Создание и изменение собственных заметок"
+    ],
+    [
+      "color_access",
+      "Профили",
+      "Изменение цветовых пометок"
+    ],
+    [
+      "access_recovery",
+      "Профили",
+      "Помощь с восстановлением доступа"
+    ],
+    [
+      "chat_access",
+      "Поддержка",
+      "Доступ к назначенным перепискам"
+    ],
+    [
+      "crm_control",
+      "Интеграции",
+      "Просмотр и повтор передачи в CRM"
+    ],
+    [
+      "admission_link",
+      "Поступление",
+      "Ручное связывание записей"
+    ],
+    [
+      "contest_export",
+      "Поступление",
+      "Выгрузка записей на конкурс"
+    ],
+    [
+      "staff_admin",
+      "Администрирование",
+      "Управление ролями и назначениями"
+    ],
+    [
+      "audit_read",
+      "Администрирование",
+      "Чтение журнала аудита"
+    ]
+  ],
+  "roles": [
+    {
+      "id": "manager",
+      "name": "Менеджер",
+      "rights": [
+        "profile_read",
+        "attendance_write",
+        "notes_access",
+        "color_access",
+        "access_recovery"
+      ]
+    },
+    {
+      "id": "support",
+      "name": "Поддержка",
+      "rights": [
+        "chat_access"
+      ]
+    },
+    {
+      "id": "observer",
+      "name": "Просмотр профилей",
+      "rights": [
+        "profile_read"
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "id": "staff-101",
+      "name": "Мария Волкова",
+      "email": "m.volkova@example.org",
+      "roles": [
+        "manager"
+      ]
+    },
+    {
+      "id": "staff-102",
+      "name": "Павел Орлов",
+      "email": "p.orlov@example.org",
+      "roles": [
+        "support"
+      ]
+    },
+    {
+      "id": "staff-103",
+      "name": "Ирина Крылова",
+      "email": "i.krylova@example.org",
+      "roles": [
+        "observer"
+      ]
+    },
+    {
+      "id": "staff-104",
+      "name": "Анна Миронова",
+      "email": "a.mironova@example.org",
+      "roles": []
+    }
+  ]
+}

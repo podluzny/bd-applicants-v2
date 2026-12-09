@@ -1,0 +1,13 @@
+:root {
+ --bg:#f4f4f4; --layer:#fff; --subtle:#e0e0e0; --line:#c6c6c6;
+ --ink:#161616; --muted:#525252; --inverse:#fff; --blue:#0f62fe; --blue-hover:#0353e9;
+ --pale:#edf5ff; --error:#da1e28; --success:#198038; --safe-bg:#defbe6; --warn-bg:#fff1c7;
+ --review:#8a3800; --review-bg:#fff1df; --note:#6929c4; --note-bg:#f6f2ff;
+ --red-row:#fff1f1; --yellow-row:#fff1c7; --green-row:#defbe6;
+ --font:'IBM Plex Sans', 'Segoe UI', sans-serif; --mono:'IBM Plex Mono',monospace;
+ --small:.875rem; --normal:1rem; --heading:2rem; --subheading:1.25rem;
+ --space-1:.25rem; --space-2:.5rem; --space-3:.75rem; --space-4:1rem; --space-5:1.5rem; --space-6:2rem; --space-7:3rem;
+ --control:2.5rem; --rule:1px; --focus:2px; --nav:15rem; --content:64rem; --rail:25rem; --badge:1.5rem; --radius:50%;
+ --shadow:0 2px 8px #0003;
+ color-scheme:light;
+}
